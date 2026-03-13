@@ -4,7 +4,7 @@ Sistema web SaaS para lojas de roupas e brechós com controle de estoque por cai
 
 ## Stack
 - **Frontend:** Angular 17 (SPA responsiva)
-- **Backend:** PHP 8.1 + API REST
+- **Backend:** PHP 8.1+ + API REST
 - **Banco de dados:** MySQL 8
 - **Mensageria WhatsApp:** `whatsapp-web.js` (worker opcional)
 
@@ -50,14 +50,42 @@ Base: `/api`
 - `POST /items/{id}/pickup`
 - `GET /reports/items-by-box`
 
+## Subir com Docker (recomendado)
+Pré-requisito: Docker + Docker Compose.
+
+```bash
+docker compose up -d --build
+```
+
+Serviços:
+- API: `http://localhost:8000`
+- MySQL: `localhost:3306` (database `stockwear`, user `root`, pass `root`)
+
+O schema é aplicado automaticamente ao iniciar o container MySQL pela primeira vez.
+
 ## Worker de WhatsApp (opcional)
 Pasta: `whatsapp-bot`
 
 O worker utiliza `whatsapp-web.js` para envio automatizado. Pode ser conectado a endpoints de fila pendente (`notifications/pending`) e confirmação (`notifications/{id}/done`) conforme evolução da API.
+
+## CI no GitHub
+Foi adicionado workflow em `.github/workflows/ci.yml` com:
+- lint de sintaxe PHP
+- validação do schema SQL aplicando em MySQL 8
+
+## Publicar no GitHub
+Depois de criar seu repositório remoto:
+
+```bash
+git remote add origin <url-do-repositorio>
+git push -u origin work
+```
+
+> Troque `work` pelo nome da branch que você estiver usando.
 
 ## Próximos passos sugeridos
 1. Completar módulo de configurações (mensagem padrão e janela de retirada por loja).
 2. Completar relatórios com exportação PDF/Excel.
 3. Implementar trilha completa de auditoria em todas as mutações.
 4. Integrar QR Code/etiquetas e leitura por câmera.
-5. Adicionar testes automatizados da API e CI.
+5. Adicionar testes automatizados da API e CI de frontend.

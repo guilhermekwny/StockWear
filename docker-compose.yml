@@ -1,0 +1,38 @@
+version: '3.9'
+services:
+  db:
+    image: mysql:8.0
+    container_name: stockwear-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: stockwear
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./backend/database.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: docker/Dockerfile
+    container_name: stockwear-api
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: stockwear
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      JWT_SECRET: super-secret
+      WHATSAPP_BASE_URL: https://wa.me
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+
+volumes:
+  db_data:
