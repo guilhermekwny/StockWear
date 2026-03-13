@@ -1,0 +1,6 @@
+node_modules/
+frontend/node_modules/
+whatsapp-bot/node_modules/
+vendor/
+.env
+.DS_Store
