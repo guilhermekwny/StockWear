@@ -1,0 +1,13 @@
+{
+  "name": "stockwear/api",
+  "description": "API SaaS de estoque para loja de roupas e brechó",
+  "type": "project",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "StockWear\\": "src/"
+    }
+  }
+}
