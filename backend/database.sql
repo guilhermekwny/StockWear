@@ -44,15 +44,31 @@ CREATE TABLE items (
   informed_by BIGINT UNSIGNED NULL,
   picked_up_at DATETIME NULL,
   picked_up_by BIGINT UNSIGNED NULL,
+  qr_token VARCHAR(120) NULL,
   created_by BIGINT UNSIGNED NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uniq_tenant_code (tenant_id, code),
+  UNIQUE KEY uniq_qr_token (qr_token),
   KEY idx_filters (tenant_id, box_id, status, created_at),
   CONSTRAINT fk_items_tenant FOREIGN KEY (tenant_id) REFERENCES tenants(id),
   CONSTRAINT fk_items_box FOREIGN KEY (box_id) REFERENCES boxes(id),
   CONSTRAINT fk_items_informed_by FOREIGN KEY (informed_by) REFERENCES users(id),
   CONSTRAINT fk_items_pickup_by FOREIGN KEY (picked_up_by) REFERENCES users(id),
   CONSTRAINT fk_items_created_by FOREIGN KEY (created_by) REFERENCES users(id)
+);
+
+CREATE TABLE notifications (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  tenant_id BIGINT UNSIGNED NOT NULL,
+  item_id BIGINT UNSIGNED NOT NULL,
+  customer_phone VARCHAR(25) NOT NULL,
+  message TEXT NOT NULL,
+  status ENUM('pending','sent','failed') DEFAULT 'pending',
+  sent_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_notification_status (tenant_id, status),
+  CONSTRAINT fk_notifications_tenant FOREIGN KEY (tenant_id) REFERENCES tenants(id),
+  CONSTRAINT fk_notifications_item FOREIGN KEY (item_id) REFERENCES items(id)
 );
 
 CREATE TABLE audit_logs (
